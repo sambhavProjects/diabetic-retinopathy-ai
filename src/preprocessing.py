@@ -26,3 +26,27 @@ def preprocess_image(image, image_size=224):
     )
 
     return image
+
+
+def validate_image(image):
+    """
+    Validate a retinal image before preprocessing.
+
+    Returns:
+        (True, message) if valid.
+        (False, message) if invalid.
+    """
+
+    # Check image dimensions
+    if image.width <= 0 or image.height <= 0:
+        return False, "Invalid image dimensions."
+
+    # Check minimum image size
+    if image.width < 100 or image.height < 100:
+        return False, "Image resolution is too low."
+
+    # Check image format
+    if image.format not in ["JPEG", "PNG"]:
+        return False, "Unsupported image format."
+
+    return True, "Image is valid."
