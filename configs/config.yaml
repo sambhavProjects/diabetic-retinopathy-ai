@@ -1,0 +1,37 @@
+project:
+  name: diabetic-retinopathy-ai
+  task: 5-class-classification
+
+model:
+  architecture: efficientnet_b0
+  pretrained: true
+  num_classes: 5
+
+classes:
+  0: No DR
+  1: Mild DR
+  2: Moderate DR
+  3: Severe DR
+  4: Proliferative DR
+
+data:
+  image_size: 224
+  channels: 3
+  batch_size: 32
+
+training:
+  epochs: 15
+  learning_rate: 0.0001
+  optimizer: adam
+  seed: 42
+
+explainability:
+  method: gradcam
+
+evaluation:
+  metrics:
+    - accuracy
+    - precision
+    - recall
+    - f1
+    - confusion_matrix
