@@ -55,3 +55,18 @@ if uploaded_file is not None:
     except Exception:
         st.error("Unable to open this image. Please upload a valid image.")
 
+
+# DR severity categories
+st.divider()
+st.header("Diabetic Retinopathy Severity Levels")
+
+severity_levels = {
+    0: "No DR — No visible signs of diabetic retinopathy",
+    1: "Mild DR — Mild non-proliferative changes",
+    2: "Moderate DR — Moderate non-proliferative changes",
+    3: "Severe DR — Severe non-proliferative changes",
+    4: "Proliferative DR — Advanced retinal changes"
+}
+
+for grade, description in severity_levels.items():
+    st.write(f"**Grade {grade}:** {description}")
