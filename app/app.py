@@ -70,3 +70,13 @@ severity_levels = {
 
 for grade, description in severity_levels.items():
     st.write(f"**Grade {grade}:** {description}")
+# Footer
+st.divider()
+
+st.caption(
+    "AI-Driven Retinal Image Analysis and Explainable Screening System "
+    "for Early Detection of Diabetic Retinopathy"
+)
+
+st.caption("Student Research Project | Prototype Version 1.0")
+st.caption("For educational and research purposes only.")
