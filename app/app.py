@@ -1,5 +1,7 @@
 
 import streamlit as st
+from PIL import Image
+from src.preprocessing import validate_image
 
 # Page configuration
 st.set_page_config(
@@ -16,7 +18,7 @@ st.write(
     "Upload a retinal fundus image to explore the screening system."
 )
 
-# Disclaimer
+# Medical disclaimer
 st.warning(
     "Research prototype only. This application is not a medical diagnosis "
     "and should not replace professional eye care."
@@ -28,12 +30,28 @@ uploaded_file = st.file_uploader(
     type=["jpg", "jpeg", "png"]
 )
 
-# Display uploaded image
+# Validate uploaded image
 if uploaded_file is not None:
-    st.image(
-        uploaded_file,
-        caption="Uploaded retinal image",
-        use_container_width=True
-    )
 
-    st.success("Image uploaded successfully!")
+    try:
+        image = Image.open(uploaded_file)
+
+        # Validate image
+        is_valid, message = validate_image(image)
+
+        if is_valid:
+            st.success(message)
+
+            # Display image
+            st.image(
+                image.convert("RGB"),
+                caption="Uploaded retinal image",
+                width="stretch"
+            )
+
+        else:
+            st.error(message)
+
+    except Exception:
+        st.error("Unable to open this image. Please upload a valid image.")
+
