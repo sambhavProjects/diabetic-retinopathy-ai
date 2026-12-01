@@ -110,3 +110,17 @@ Class-wise and macro-averaged metrics will also be considered.
 - Predictions may be affected by image quality and dataset limitations.
 - Grad-CAM does not confirm the presence of specific retinal lesions.
 - The system is not intended to replace ophthalmologists or professional medical diagnosis.
+
+## 8. System Architecture Diagram
+
+```mermaid
+flowchart TD
+    A[User Uploads Retinal Image] --> B[Image Validation]
+    B --> C[Preprocessing]
+    C --> D[EfficientNet-B0 Model]
+    D --> E[5-Class DR Prediction]
+    E --> F[Class Probabilities]
+    E --> G[Grad-CAM Explanation]
+    F --> H[Streamlit Results Dashboard]
+    G --> H
+```
